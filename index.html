@@ -1,0 +1,315 @@
+<!-- Copyright (c) Fiascko. All rights reserved. | Project: FiasckOracle | File: index.html -->
+<!DOCTYPE html>
+<html lang="en" data-current-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="FiasckOracle helps you identify suspicious links and potential online scams without visiting their destination."
+  />
+  <meta name="referrer" content="no-referrer" />
+  <title>FiasckOracle | Know before you click.</title>
+  <link rel="canonical" href="https://www.fiascko.com/FiasckOracle/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="#top" class="logo">
+        <span>FiasckOracle</span>
+      </a>
+      <div class="nav-links">
+        <a href="#analyze" class="nav-link" data-locale="nav_analyze">
+          Analyze
+        </a>
+        <a href="#about" class="nav-link" data-locale="nav_about">
+          About
+        </a>
+        <div class="locale-select-wrapper">
+          <select id="locale-select" class="locale-select" aria-label="Language">
+            <option
+              value="en"
+              data-label-en="English"
+              data-label-fr="Anglais"
+            >
+              English
+            </option>
+            <option
+              value="fr"
+              data-label-en="French"
+              data-label-fr="Français"
+            >
+              French
+            </option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <noscript>
+      <p lang="en">JavaScript is required to use FiasckOracle.</p>
+      <p lang="fr">JavaScript est nécessaire pour utiliser FiasckOracle.</p>
+    </noscript>
+    <section id="analyze" class="hero">
+      <img
+        class="page-icon"
+        src="assets/icons/eye.svg"
+        width="64"
+        height="64"
+        alt=""
+      />
+      <div class="hero-content">
+        <p class="hero-tagline" data-locale="hero_tagline">
+          Know before you click.
+        </p>
+        <h1>FiasckOracle</h1>
+        <p class="hero-description" data-locale="hero_description">
+          Received a suspicious link? Consult the Oracle before opening it. Identify potential risks and protect yourself from online scams.
+        </p>
+        <div class="analyzer-card">
+          <form id="analyzer-form" autocomplete="off" novalidate>
+            <label for="url-input" data-locale="analyzer_label">
+              Paste the link you want to check
+            </label>
+            <p id="url-help" class="input-help" data-locale="analyzer_help">
+              Copy the suspicious link without opening it.
+            </p>
+            <div class="analyzer-input-group">
+              <input
+                id="url-input"
+                class="url-input"
+                type="text"
+                inputmode="url"
+                placeholder="https://example.com"
+                aria-describedby="url-help analyzer-error"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+              />
+              <button
+                id="analyze-button"
+                class="btn btn-primary"
+                type="submit"
+                disabled
+              >
+                <img
+                  class="icon"
+                  src="assets/icons/search.svg"
+                  width="16"
+                  height="16"
+                  alt=""
+                />
+                <span data-locale="analyzer_submit">
+                  Consult the Oracle
+                </span>
+              </button>
+            </div>
+            <p
+              id="analyzer-error"
+              class="analyzer-error"
+              role="alert"
+              hidden
+            ></p>
+          </form>
+          <p class="privacy-note" data-locale="analyzer_privacy">
+            Your link stays on your device. Its destination is never contacted.
+          </p>
+        </div>
+        <p class="hero-signature" data-locale="hero_signature">
+          When in doubt, consult the Oracle.
+        </p>
+      </div>
+    </section>
+    <section id="results" class="section section-alt" hidden>
+      <div class="section-header">
+        <h2 data-locale="results_title">The Oracle's findings</h2>
+        <p data-locale="results_description">
+          Understand the potential risks before deciding what to do.
+        </p>
+        <p id="result-url" class="result-url" dir="ltr"></p>
+      </div>
+      <div class="results-layout">
+        <article id="result-summary" class="result-summary" role="status">
+          <h3 class="icon-heading">
+            <img
+              id="result-icon"
+              class="icon"
+              src="assets/icons/shield-check.svg"
+              width="20"
+              height="20"
+              alt=""
+              hidden
+            />
+            <span id="result-title"></span>
+          </h3>
+          <p id="result-description"></p>
+        </article>
+        <article class="result-card">
+          <h3 class="icon-heading">
+            <img
+              class="icon"
+              src="assets/icons/list-ul.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+            <span data-locale="findings_title">
+              What the Oracle found
+            </span>
+          </h3>
+          <ul id="result-findings" class="findings-list"></ul>
+        </article>
+        <article class="result-card">
+          <h3 class="icon-heading">
+            <img
+              class="icon"
+              src="assets/icons/lightbulb.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+            <span data-locale="recommendations_title">
+              What should you do?
+            </span>
+          </h3>
+          <ul id="result-recommendations" class="recommendations-list"></ul>
+        </article>
+        <details class="result-card technical-details">
+          <summary>
+            <span data-locale="technical_title">
+              Technical details
+            </span>
+            <img
+              class="icon"
+              src="assets/icons/gear.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+          </summary>
+          <dl id="result-technical" class="technical-list"></dl>
+        </details>
+        <p class="result-disclaimer" data-locale="results_disclaimer">
+          This analysis identifies potential risks based on the link itself. It cannot guarantee that a website is safe.
+        </p>
+      </div>
+    </section>
+    <section id="about" class="section">
+      <div class="section-header">
+        <img
+          class="page-icon"
+          src="assets/icons/book.svg"
+          width="48"
+          height="48"
+          alt=""
+        />
+        <h2 data-locale="about_title">About FiasckOracle</h2>
+        <p data-locale="about_description">
+          FiasckOracle is a free tool designed to help everyone recognize suspicious links and potential online scams, regardless of their technical knowledge.
+        </p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <img
+            class="feature-icon"
+            src="assets/icons/cursor.svg"
+            width="28"
+            height="28"
+            alt=""
+          />
+          <h3 data-locale="feature_simple_title">Simple to use</h3>
+          <p data-locale="feature_simple_description">
+            Paste a link and receive clear explanations and practical advice. No technical knowledge required.
+          </p>
+        </article>
+        <article class="feature-card">
+          <img
+            class="feature-icon"
+            src="assets/icons/clipboard-data.svg"
+            width="28"
+            height="28"
+            alt=""
+          />
+          <h3 data-locale="feature_analysis_title">Detailed analysis</h3>
+          <p data-locale="feature_analysis_description">
+            Identify suspicious patterns, misleading addresses and other potential warning signs.
+          </p>
+        </article>
+        <article class="feature-card">
+          <img
+            class="feature-icon"
+            src="assets/icons/lock.svg"
+            width="28"
+            height="28"
+            alt=""
+          />
+          <h3 data-locale="feature_privacy_title">Privacy first</h3>
+          <p data-locale="feature_privacy_description">
+            Everything is analyzed directly on your device without contacting the website or sending your link to an external service.
+          </p>
+        </article>
+        <article class="feature-card">
+          <img
+            class="feature-icon"
+            src="assets/icons/gift.svg"
+            width="28"
+            height="28"
+            alt=""
+          />
+          <h3 data-locale="feature_free_title">Free for everyone</h3>
+          <p data-locale="feature_free_description">
+            No account, no subscription, no advertising and no usage limits.
+          </p>
+        </article>
+      </div>
+      <div class="section-header">
+        <h2 class="icon-heading">
+          <span data-locale="limitations_title">
+            Understanding the limitations
+          </span>
+        </h2>
+        <p data-locale="limitations_description">
+          FiasckOracle analyzes the link itself, not the website behind it. A link without suspicious patterns may still lead to a fraudulent or dangerous website. When in doubt, avoid opening it.
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>
+      &copy; <span id="current-year"></span> Fiascko.
+      <span data-locale="footer_rights">All rights reserved.</span>
+    </p>
+    <p>
+      <a href="privacy.html" data-locale="footer_privacy">
+        Privacy Policy
+      </a>
+      ·
+      <a href="legal.html" data-locale="footer_legal">
+        Legal Notice
+      </a>
+    </p>
+    <p>
+      <a
+        id="project-version"
+        href="https://github.com/Fiascko/FiasckOracle"
+        target="_blank"
+        rel="noopener noreferrer"
+      ></a>
+    </p>
+  </footer>
+  <script src="js/locales/en.js"></script>
+  <script src="js/locales/fr.js"></script>
+  <script src="js/locales.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="js/data/tlds.js"></script>
+  <script src="js/data/public-suffixes.js"></script>
+  <script src="js/data/brands.js"></script>
+  <script src="js/data/confusables.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
