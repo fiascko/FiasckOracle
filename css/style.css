@@ -672,7 +672,7 @@ noscript p {
 
 .site-footer {
   padding: 24px 16px;
-  background: var(--color-bg-soft);
+  background: var(--color-bg);
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font-size: 0.85rem;
