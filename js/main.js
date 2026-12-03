@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const resultTechnical = document.getElementById("result-technical");
 
   const currentYear = document.getElementById("current-year");
+  const backToTopButton = document.getElementById("back-to-top");
   const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
   const aboutSection = document.getElementById("about");
 
@@ -30,6 +31,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentResult = null;
   let currentErrorKey = null;
+
+  function updateBackToTopButton() {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const shouldShow = window.scrollY > 250 || window.scrollY > scrollableHeight * 0.4;
+    backToTopButton.classList.toggle("visible", shouldShow);
+  }
+
+  function updateBackToTopLabel() {
+    backToTopButton.setAttribute("aria-label", translate("back_to_top"));
+  }
+
+  function scrollToTop() {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "instant" : "smooth"
+    });
+  }
 
   function updateActiveNavLink() {
     if (!navLinks.length || !aboutSection) {
@@ -255,6 +275,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (projectVersion) {
     projectVersion.textContent = `FiasckOracle v${OracleConstants.VERSION}`;
+  }
+
+  if (backToTopButton) {
+    backToTopButton.hidden = false;
+    window.addEventListener("scroll", updateBackToTopButton, { passive: true });
+    window.addEventListener("resize", updateBackToTopButton);
+    backToTopButton.addEventListener("click", scrollToTop);
+    document.addEventListener("localechange", updateBackToTopLabel);
+    updateBackToTopButton();
+    updateBackToTopLabel();
   }
 
   if (!analyzerForm) {

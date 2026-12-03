@@ -244,4 +244,5 @@ window.siteLocales.fr = {
   footer_privacy: "Politique de confidentialité",
   footer_legal: "Mentions légales",
   back_to_home: "Retour à l'accueil",
+  back_to_top: "Retour en haut de page",
 };

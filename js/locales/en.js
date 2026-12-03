@@ -244,4 +244,5 @@ window.siteLocales.en = {
   footer_privacy: "Privacy Policy",
   footer_legal: "Legal Notice",
   back_to_home: "Back to home",
+  back_to_top: "Back to top",
 };
