@@ -329,12 +329,14 @@ noscript p {
   color: var(--color-white);
   font-size: 1.05rem;
   font-weight: 700;
+  text-align: center;
 }
 
 .input-help {
   margin-bottom: 16px;
   color: var(--color-text-muted);
   font-size: 0.9rem;
+  text-align: center;
 }
 
 .analyzer-input-group {
